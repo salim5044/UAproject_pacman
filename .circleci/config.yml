@@ -1,0 +1,62 @@
+version: 2.1
+
+jobs:
+  build:
+    docker:
+      - image: ubuntu:24.04
+
+    resource_class: medium
+
+    steps:
+      - checkout
+
+      - run:
+          name: Install dependencies
+          command: |
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y \
+              cmake \
+              g++ \
+              libsfml-dev \
+              git \
+              build-essential \
+              pkg-config
+
+      - run:
+          name: Show versions
+          command: |
+            cmake --version
+            g++ --version
+
+      - run:
+          name: Create build directory
+          command: mkdir -p build
+
+      - run:
+          name: Configure with CMake
+          command: |
+            cd build
+            cmake .. -DCMAKE_BUILD_TYPE=Release
+
+      - run:
+          name: Build project
+          command: |
+            cd build
+            cmake --build . --config Release -j2
+
+      - run:
+          name: Show build results
+          command: |
+            echo "=== Build directory structure ==="
+            find build/ -type f | head -30
+            echo ""
+            echo "=== All executable files ==="
+            find build/ -type f -executable
+            echo ""
+            echo "✓ Build completed successfully!"
+
+workflows:
+  version: 2
+  build-and-test:
+    jobs:
+      - build
