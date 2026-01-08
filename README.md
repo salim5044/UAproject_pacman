@@ -18,7 +18,7 @@ A modern C++ implementation of the classic Pac-Man game using SFML, featuring ad
 
 ## 📹 Project Video
 
-🎥 **Demo & Design Discussion:** [LINK NAAR JOUW VIDEO]
+🎥 **Demo & Design Discussion:**  https://youtu.be/cBIAFetcQ2U
 
 *(10-minute video covering gameplay demonstration and architectural design choices)*
 
